@@ -1,3 +1,52 @@
-Add-Content .gitignore "__pycache__/"
-Add-Content .gitignore "db.sqlite3"
-Add-Content .gitignore ".env"
+﻿# Django
+*.sqlite3
+*.pyc
+__pycache__/
+db.sqlite3
+migrations/
+
+# Environment
+.env
+.env.local
+.env.production
+.env.sample
+
+# Machine Learning Models & Data
+*.keras
+*.h5
+*.joblib
+*.pkl
+*.pth
+*.bin
+*.csv
+*.npy
+
+# Media and Static files
+media/
+staticfiles/
+uploads/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# System
+.DS_Store
+Thumbs.db
+
+# Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Logs
+*.log
+logs/
+
+# Git LFS pointer files
+*.gitattributes
