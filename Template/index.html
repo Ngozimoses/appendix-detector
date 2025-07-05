@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Appendicitis Detection System</h1>
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2>Patient Information</h2>
+        </div>
+        <div class="card-body">
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+            
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    <strong>Error!</strong> Please correct these issues:
+                    <ul>
+                        {% for field, errors in form.errors.items %}
+                            {% for error in errors %}
+                                <li>{{ field|title }}: {{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <div class="row">
+                    <!-- Personal Information -->
+                    <div class="col-md-6">
+                        <h3 class="mt-3">Personal Information</h3>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.age.label }}</label>
+                            {{ form.age }}
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.height.label }}</label>
+                            {{ form.height }}
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.weight.label }}</label>
+                            {{ form.weight }}
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.bmi.label }}</label>
+                            {{ form.bmi }}
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.sex.label }}</label>
+                            {{ form.sex }}
+                        </div>
+                    </div>
+                    
+                    <!-- Clinical Measurements -->
+                    <div class="col-md-6">
+                        <h3 class="mt-3">Clinical Measurements</h3>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.body_temperature.label }}</label>
+                            {{ form.body_temperature }}
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.wbc_count.label }}</label>
+                            {{ form.wbc_count }}
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.neutrophil_percentage.label }}</label>
+                            {{ form.neutrophil_percentage }}
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.crp.label }}</label>
+                            {{ form.crp }}
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.length_of_stay.label }}</label>
+                            {{ form.length_of_stay }}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Alvarado Score Components -->
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <h3>Alvarado Score Components</h3>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.alvarado_numeric.label }}</label>
+                            {{ form.alvarado_numeric }}
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.alvarado_score_cat.label }}</label>
+                            {{ form.alvarado_score_cat }}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Symptoms -->
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <h3>Symptoms</h3>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check mb-3">
+                                    {{ form.migratory_pain }}
+                                    <label class="form-check-label">{{ form.migratory_pain.label }}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check mb-3">
+                                    {{ form.lower_right_abd_pain }}
+                                    <label class="form-check-label">{{ form.lower_right_abd_pain.label }}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check mb-3">
+                                    {{ form.nausea }}
+                                    <label class="form-check-label">{{ form.nausea.label }}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check mb-3">
+                                    {{ form.loss_of_appetite }}
+                                    <label class="form-check-label">{{ form.loss_of_appetite.label }}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check mb-3">
+                                    {{ form.contralateral_rebound_tenderness }}
+                                    <label class="form-check-label">{{ form.contralateral_rebound_tenderness.label }}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check mb-3">
+                                    {{ form.coughing_pain }}
+                                    <label class="form-check-label">{{ form.coughing_pain.label }}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ultrasound Findings -->
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <h3>Ultrasound Findings</h3>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.appendix_on_us.label }}</label>
+                            {{ form.appendix_on_us }}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Peritonitis Status -->
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <h3>Peritonitis Status</h3>
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.peritonitis.label }}</label>
+                            {{ form.peritonitis }}
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check mb-3">
+                                    {{ form.peritonitis_generalized }}
+                                    <label class="form-check-label">{{ form.peritonitis_generalized.label }}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check mb-3">
+                                    {{ form.peritonitis_local }}
+                                    <label class="form-check-label">{{ form.peritonitis_local.label }}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check mb-3">
+                                    {{ form.peritonitis_none }}
+                                    <label class="form-check-label">{{ form.peritonitis_none.label }}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Other Clinical Data -->
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.stool_normal.label }}</label>
+                            {{ form.stool_normal }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label class="form-label">{{ form.abnormal_urinalysis.label }}</label>
+                            {{ form.abnormal_urinalysis }}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label class="form-label">{{ form.management.label }}</label>
+                    {{ form.management }}
+                </div>
+                
+                <!-- Image Upload -->
+                <div class="form-group mb-4">
+                    <label class="form-label">{{ form.ultrasound_image.label }}</label>
+                    {{ form.ultrasound_image }}
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg mt-3">
+                    <i class="fas fa-diagnosis"></i> Analyze for Appendicitis
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto-calculate BMI when height or weight changes
+document.addEventListener('DOMContentLoaded', function() {
+    const heightInput = document.getElementById('id_height');
+    const weightInput = document.getElementById('id_weight');
+    const bmiInput = document.getElementById('id_bmi');
+    
+    function calculateBMI() {
+        const height = parseFloat(heightInput.value) / 100; // Convert cm to m
+        const weight = parseFloat(weightInput.value);
+        
+        if (!isNaN(height) && !isNaN(weight) && height > 0 && weight > 0) {
+            const bmi = (weight / (height * height)).toFixed(1);
+            bmiInput.value = bmi;
+        }
+    }
+    
+    if (heightInput && weightInput && bmiInput) {
+        heightInput.addEventListener('input', calculateBMI);
+        weightInput.addEventListener('input', calculateBMI);
+    }
+});
+</script>
+
+{% endblock %}

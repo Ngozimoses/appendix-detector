@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+ <div class="container mt-5">
+    <h1 class="mb-4">Appendicitis Detection Result</h1>
+    <div class="card shadow">
+        <div class="card-header bg-{% if result.diagnosis == 'Appendicitis' %}danger{% else %}success{% endif %} text-white">
+            <h2>Diagnosis: {{ result.diagnosis }}</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="text-center mb-4">
+                        <img src="{{ result.image_url }}" alt="Ultrasound Image" class="img-fluid rounded shadow" style="max-height: 300px;">
+                    </div>
+                    
+                    <div class="alert alert-{% if result.diagnosis == 'Appendicitis' %}danger{% else %}success{% endif %}">
+                        <h4 class="alert-heading">
+                            {% if result.diagnosis == 'Appendicitis' %}
+                                <i class="fas fa-exclamation-triangle"></i> Appendicitis Detected
+                            {% else %}
+                                <i class="fas fa-check-circle"></i> No Appendicitis Detected
+                            {% endif %}
+                        </h4>
+                        <p>Probability: <strong>{{ result.probability|floatformat:2 }}</strong></p>
+                        <p>Confidence: <strong>{{ result.confidence|floatformat:2 }}</strong></p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h3>Clinical Summary</h3>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Age</th>
+                                <td>{{ result.patient_data.Age }} years</td>
+                            </tr>
+                            <tr>
+                                <th>BMI</th>
+                                <td>{{ result.patient_data.BMI }}</td>
+                            </tr>
+                            <!-- Add other clinical data -->
+                        </table>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4>Recommendations</h4>
+                        {% if result.diagnosis == 'Appendicitis' %}
+                            <div class="alert alert-danger">
+                                <p><strong>Immediate action recommended:</strong></p>
+                                <ul>
+                                    <li>Consult with a surgeon immediately</li>
+                                    <li>Prepare for possible appendectomy</li>
+                                    <li>Monitor vital signs closely</li>
+                                </ul>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-success">
+                                <p><strong>Conservative management suggested:</strong></p>
+                                <ul>
+                                    <li>Continue observation</li>
+                                    <li>Re-evaluate if symptoms worsen</li>
+                                    <li>Consider alternative diagnoses</li>
+                                </ul>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4 text-center">
+                <a href="{% url 'index' %}" class="btn btn-primary">
+                    <i class="fas fa-redo"></i> Analyze Another Case
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
