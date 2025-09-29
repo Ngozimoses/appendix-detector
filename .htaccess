@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Redirect /appendix to our PHP proxy
+RewriteRule ^appendix/?$ appendix.php [L]
+
+# Redirect all /appendix/ URLs to the proxy
+RewriteRule ^appendix/(.*)$ appendix.php [L]
+
+# Optional: Redirect root to your main website
+RewriteRule ^$ / [L]

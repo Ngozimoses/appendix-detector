@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
 {% block content %}
- <div class="container mt-5">
+<div class="container mt-5">
     <h1 class="mb-4">Appendicitis Detection Result</h1>
     <div class="card shadow">
         <div class="card-header bg-{% if result.diagnosis == 'Appendicitis' %}danger{% else %}success{% endif %} text-white">
-            <h2>Diagnosis: {{ result.diagnosis }}</h2>
+            <h2 id="diagnosis-text">Diagnosis: {{ result.diagnosis }}</h2>
         </div>
         <div class="card-body">
             <div class="row">
@@ -14,7 +14,7 @@
                         <img src="{{ result.image_url }}" alt="Ultrasound Image" class="img-fluid rounded shadow" style="max-height: 300px;">
                     </div>
                     
-                    <div class="alert alert-{% if result.diagnosis == 'Appendicitis' %}danger{% else %}success{% endif %}">
+                    <div class="alert alert-{% if result.diagnosis == 'Appendicitis' %}danger{% else %}success{% endif %}" id="result-summary">
                         <h4 class="alert-heading">
                             {% if result.diagnosis == 'Appendicitis' %}
                                 <i class="fas fa-exclamation-triangle"></i> Appendicitis Detected
@@ -22,15 +22,15 @@
                                 <i class="fas fa-check-circle"></i> No Appendicitis Detected
                             {% endif %}
                         </h4>
-                        <p>Probability: <strong>{{ result.probability|floatformat:2 }}</strong></p>
-                        <p>Confidence: <strong>{{ result.confidence|floatformat:2 }}</strong></p>
+                        <p>Probability: <strong id="probability-text">{{ result.probability|floatformat:2 }}</strong></p>
+                        <p>Confidence: <strong id="confidence-text">{{ result.confidence|floatformat:2 }}</strong></p>
                     </div>
                 </div>
                 
                 <div class="col-md-6">
                     <h3>Clinical Summary</h3>
                     <div class="table-responsive">
-                        <table class="table table-bordered">
+                        <table class="table table-bordered" id="clinical-summary">
                             <tr>
                                 <th>Age</th>
                                 <td>{{ result.patient_data.Age }} years</td>
@@ -46,7 +46,7 @@
                     <div class="mt-4">
                         <h4>Recommendations</h4>
                         {% if result.diagnosis == 'Appendicitis' %}
-                            <div class="alert alert-danger">
+                            <div class="alert alert-danger" id="recommendations">
                                 <p><strong>Immediate action recommended:</strong></p>
                                 <ul>
                                     <li>Consult with a surgeon immediately</li>
@@ -55,7 +55,7 @@
                                 </ul>
                             </div>
                         {% else %}
-                            <div class="alert alert-success">
+                            <div class="alert alert-success" id="recommendations">
                                 <p><strong>Conservative management suggested:</strong></p>
                                 <ul>
                                     <li>Continue observation</li>
@@ -69,11 +69,125 @@
             </div>
             
             <div class="mt-4 text-center">
+                <button id="speakResult" class="btn btn-info me-2">
+                    <i class="fas fa-volume-up"></i> Hear Diagnosis
+                </button>
+                <button id="readClinicalData" class="btn btn-secondary me-2">
+                    <i class="fas fa-stethoscope"></i> Hear Clinical Summary
+                </button>
                 <a href="{% url 'index' %}" class="btn btn-primary">
                     <i class="fas fa-redo"></i> Analyze Another Case
                 </a>
             </div>
+
+            <div class="mt-3 text-center">
+                <div class="form-check form-switch d-inline-block">
+                    <input class="form-check-input" type="checkbox" id="autoReadToggle">
+                    <label class="form-check-label" for="autoReadToggle">Auto-read results</label>
+                </div>
+            </div>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check for speech synthesis support
+        if (!('speechSynthesis' in window)) {
+            document.getElementById('speakResult').disabled = true;
+            document.getElementById('readClinicalData').disabled = true;
+            document.getElementById('autoReadToggle').disabled = true;
+            return;
+        }
+
+        // Initialize auto-read preference
+        const autoReadToggle = document.getElementById('autoReadToggle');
+        autoReadToggle.checked = localStorage.getItem('autoReadResults') === 'true';
+        
+        // Set up event listeners
+        document.getElementById('speakResult').addEventListener('click', readDiagnosisResult);
+        document.getElementById('readClinicalData').addEventListener('click', readClinicalSummary);
+        autoReadToggle.addEventListener('change', toggleAutoRead);
+        
+        // Auto-read if enabled
+        if (autoReadToggle.checked) {
+            setTimeout(readDiagnosisResult, 1000);
+        }
+
+        function readDiagnosisResult() {
+            stopCurrentSpeech();
+            
+            const diagnosis = document.getElementById('diagnosis-text').textContent;
+            const probability = document.getElementById('probability-text').textContent;
+            const confidence = document.getElementById('confidence-text').textContent;
+            
+            const speech = new SpeechSynthesisUtterance();
+            speech.text = `${diagnosis}. The system predicts with ${probability} probability and ${confidence} confidence.`;
+            
+            // Add more natural pauses
+            speech.rate = 0.9;
+            speech.pitch = 1.1;
+            
+            window.speechSynthesis.speak(speech);
+        }
+
+        function readClinicalSummary() {
+            stopCurrentSpeech();
+            
+            const clinicalData = Array.from(document.querySelectorAll('#clinical-summary tr')).map(row => {
+                return `${row.cells[0].textContent}: ${row.cells[1].textContent}`;
+            }).join('. ');
+            
+            const recommendations = document.getElementById('recommendations').textContent;
+            
+            const speech = new SpeechSynthesisUtterance();
+            speech.text = `Clinical Summary: ${clinicalData}. Recommendations: ${recommendations}`;
+            speech.rate = 0.9;
+            
+            window.speechSynthesis.speak(speech);
+        }
+
+        function toggleAutoRead() {
+            localStorage.setItem('autoReadResults', autoReadToggle.checked);
+            if (autoReadToggle.checked) {
+                readDiagnosisResult();
+            }
+        }
+
+        function stopCurrentSpeech() {
+            window.speechSynthesis.cancel();
+        }
+
+        // Voice command integration
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onresult = function(event) {
+                const command = event.results[0][0].transcript.toLowerCase();
+                
+                if (command.includes('diagnosis') || command.includes('result')) {
+                    readDiagnosisResult();
+                } 
+                else if (command.includes('clinical') || command.includes('summary')) {
+                    readClinicalSummary();
+                }
+                else if (command.includes('new') || command.includes('another')) {
+                    window.location.href = "{% url 'index' %}";
+                }
+            };
+
+            // Add a global voice command listener
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === ' ') { // Ctrl+Space to activate voice
+                    recognition.start();
+                }
+            });
+        }
+    });
+</script>
 {% endblock %}

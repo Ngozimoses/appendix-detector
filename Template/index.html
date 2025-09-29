@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+  {% extends "base.html" %}
 
 {% block content %}
 <div class="container mt-5">
@@ -6,13 +6,19 @@
     <div class="card shadow">
         <div class="card-header bg-primary text-white">
             <h2>Patient Information</h2>
+            <div class="voice-controls">
+                <button id="voiceControlBtn" class="btn btn-sm btn-light">
+                    <i class="fas fa-microphone"></i> Voice Input
+                </button>
+                <small id="voiceStatus" class="text-white"></small>
+            </div>
         </div>
         <div class="card-body">
             {% if error %}
                 <div class="alert alert-danger">{{ error }}</div>
             {% endif %}
             
-            <form method="post" enctype="multipart/form-data">
+            <form method="post" enctype="multipart/form-data" id="patientForm">
                 {% csrf_token %}
                 
                 {% if form.errors %}
@@ -34,15 +40,33 @@
                         <h3 class="mt-3">Personal Information</h3>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.age.label }}</label>
-                            {{ form.age }}
+                            <div class="input-group">
+                                {{ form.age }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.age.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Age 25" to fill</small>
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.height.label }}</label>
-                            {{ form.height }}
+                            <div class="input-group">
+                                {{ form.height }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.height.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Height 175"</small>
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.weight.label }}</label>
-                            {{ form.weight }}
+                            <div class="input-group">
+                                {{ form.weight }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.weight.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Weight 70"</small>
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.bmi.label }}</label>
@@ -50,7 +74,13 @@
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.sex.label }}</label>
-                            {{ form.sex }}
+                            <div class="input-group">
+                                {{ form.sex }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.sex.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Sex male" or "Sex female"</small>
                         </div>
                     </div>
                     
@@ -59,86 +89,194 @@
                         <h3 class="mt-3">Clinical Measurements</h3>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.body_temperature.label }}</label>
-                            {{ form.body_temperature }}
+                            <div class="input-group">
+                                {{ form.body_temperature }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.body_temperature.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Temperature 37.5"</small>
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.wbc_count.label }}</label>
-                            {{ form.wbc_count }}
+                            <div class="input-group">
+                                {{ form.wbc_count }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.wbc_count.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "WBC 12.5"</small>
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.neutrophil_percentage.label }}</label>
-                            {{ form.neutrophil_percentage }}
+                            <div class="input-group">
+                                {{ form.neutrophil_percentage }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.neutrophil_percentage.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Neutrophils 85"</small>
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.crp.label }}</label>
-                            {{ form.crp }}
+                            <div class="input-group">
+                                {{ form.crp }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.crp.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "CRP 25"</small>
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.length_of_stay.label }}</label>
-                            {{ form.length_of_stay }}
+                            <div class="input-group">
+                                {{ form.length_of_stay }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.length_of_stay.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Stay 3 days"</small>
                         </div>
                     </div>
                 </div>
                 
+                <!-- Rest of your form remains the same -->
                 <!-- Alvarado Score Components -->
                 <div class="row mt-3">
                     <div class="col-12">
                         <h3>Alvarado Score Components</h3>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.alvarado_numeric.label }}</label>
-                            {{ form.alvarado_numeric }}
+                            <div class="input-group">
+                                {{ form.alvarado_numeric }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.alvarado_numeric.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Alvarado score 6"</small>
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.alvarado_score_cat.label }}</label>
-                            {{ form.alvarado_score_cat }}
+                            <div class="input-group">
+                                {{ form.alvarado_score_cat }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.alvarado_score_cat.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Score category high"</small>
                         </div>
                     </div>
                 </div>
                 
                 <!-- Symptoms -->
-                <div class="row mt-3">
-                    <div class="col-12">
-                        <h3>Symptoms</h3>
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="form-check mb-3">
-                                    {{ form.migratory_pain }}
-                                    <label class="form-check-label">{{ form.migratory_pain.label }}</label>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-check mb-3">
-                                    {{ form.lower_right_abd_pain }}
-                                    <label class="form-check-label">{{ form.lower_right_abd_pain.label }}</label>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-check mb-3">
-                                    {{ form.nausea }}
-                                    <label class="form-check-label">{{ form.nausea.label }}</label>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-check mb-3">
-                                    {{ form.loss_of_appetite }}
-                                    <label class="form-check-label">{{ form.loss_of_appetite.label }}</label>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-check mb-3">
-                                    {{ form.contralateral_rebound_tenderness }}
-                                    <label class="form-check-label">{{ form.contralateral_rebound_tenderness.label }}</label>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-check mb-3">
-                                    {{ form.coughing_pain }}
-                                    <label class="form-check-label">{{ form.coughing_pain.label }}</label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <<!-- Symptoms -->
+<div class="row mt-3">
+    <div class="col-12">
+        <h3>Symptoms</h3>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.migratory_pain }}
+                    <label class="form-check-label">{{ form.migratory_pain.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.migratory_pain.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
                 </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.lower_right_abd_pain }}
+                    <label class="form-check-label">{{ form.lower_right_abd_pain.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.lower_right_abd_pain.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.nausea }}
+                    <label class="form-check-label">{{ form.nausea.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.nausea.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.loss_of_appetite }}
+                    <label class="form-check-label">{{ form.loss_of_appetite.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.loss_of_appetite.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.contralateral_rebound_tenderness }}
+                    <label class="form-check-label">{{ form.contralateral_rebound_tenderness.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.contralateral_rebound_tenderness.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.coughing_pain }}
+                    <label class="form-check-label">{{ form.coughing_pain.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.coughing_pain.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Peritonitis Status -->
+<div class="row mt-3">
+    <div class="col-12">
+        <h3>Peritonitis Status</h3>
+        <div class="form-group mb-3">
+            <label class="form-label">{{ form.peritonitis.label }}</label>
+            <div class="input-group">
+                {{ form.peritonitis }}
+                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.peritonitis.id_for_label }}">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+            <small class="text-muted">Say "Peritonitis local"</small>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.peritonitis_generalized }}
+                    <label class="form-check-label">{{ form.peritonitis_generalized.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.peritonitis_generalized.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.peritonitis_local }}
+                    <label class="form-check-label">{{ form.peritonitis_local.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.peritonitis_local.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.peritonitis_none }}
+                    <label class="form-check-label">{{ form.peritonitis_none.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.peritonitis_none.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
                 
                 <!-- Ultrasound Findings -->
                 <div class="row mt-3">
@@ -146,61 +284,101 @@
                         <h3>Ultrasound Findings</h3>
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.appendix_on_us.label }}</label>
-                            {{ form.appendix_on_us }}
+                            <div class="input-group">
+                                {{ form.appendix_on_us }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.appendix_on_us.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Appendix visible yes"</small>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Peritonitis Status -->
-                <div class="row mt-3">
-                    <div class="col-12">
-                        <h3>Peritonitis Status</h3>
-                        <div class="form-group mb-3">
-                            <label class="form-label">{{ form.peritonitis.label }}</label>
-                            {{ form.peritonitis }}
-                        </div>
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="form-check mb-3">
-                                    {{ form.peritonitis_generalized }}
-                                    <label class="form-check-label">{{ form.peritonitis_generalized.label }}</label>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-check mb-3">
-                                    {{ form.peritonitis_local }}
-                                    <label class="form-check-label">{{ form.peritonitis_local.label }}</label>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-check mb-3">
-                                    {{ form.peritonitis_none }}
-                                    <label class="form-check-label">{{ form.peritonitis_none.label }}</label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+             <!-- Peritonitis Status -->
+<div class="row mt-3">
+    <div class="col-12">
+        <h3>Peritonitis Status</h3>
+        <div class="form-group mb-3">
+            <label class="form-label">{{ form.peritonitis.label }}</label>
+            <div class="input-group">
+                {{ form.peritonitis }}
+                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.peritonitis.id_for_label }}">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+            <small class="text-muted">Say "Peritonitis local"</small>
+        </div>
+        <div class="row">
+            <!-- Explicitly list each field instead of using the problematic loop -->
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.peritonitis_generalized }}
+                    <label class="form-check-label">{{ form.peritonitis_generalized.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.peritonitis_generalized.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
                 </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.peritonitis_local }}
+                    <label class="form-check-label">{{ form.peritonitis_local.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.peritonitis_local.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-check mb-3">
+                    {{ form.peritonitis_none }}
+                    <label class="form-check-label">{{ form.peritonitis_none.label }}</label>
+                    <button class="btn btn-sm btn-outline-secondary voice-input-btn ms-2" type="button" data-for="{{ form.peritonitis_none.id_for_label }}" data-bool="true">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
                 
                 <!-- Other Clinical Data -->
                 <div class="row mt-3">
                     <div class="col-md-6">
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.stool_normal.label }}</label>
-                            {{ form.stool_normal }}
+                            <div class="input-group">
+                                {{ form.stool_normal }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.stool_normal.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Stool normal yes"</small>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group mb-3">
                             <label class="form-label">{{ form.abnormal_urinalysis.label }}</label>
-                            {{ form.abnormal_urinalysis }}
+                            <div class="input-group">
+                                {{ form.abnormal_urinalysis }}
+                                <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.abnormal_urinalysis.id_for_label }}">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Say "Urinalysis abnormal no"</small>
                         </div>
                     </div>
                 </div>
                 
                 <div class="form-group mb-3">
                     <label class="form-label">{{ form.management.label }}</label>
-                    {{ form.management }}
+                    <div class="input-group">
+                        {{ form.management }}
+                        <button class="btn btn-outline-secondary voice-input-btn" type="button" data-for="{{ form.management.id_for_label }}">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                    <small class="text-muted">Say "Management surgical"</small>
                 </div>
                 
                 <!-- Image Upload -->
@@ -212,14 +390,19 @@
                 <button type="submit" class="btn btn-primary btn-lg mt-3">
                     <i class="fas fa-diagnosis"></i> Analyze for Appendicitis
                 </button>
+                <button type="button" id="voiceSubmitBtn" class="btn btn-secondary btn-lg mt-3 ms-2">
+                    <i class="fas fa-microphone"></i> Voice Submit
+                </button>
             </form>
         </div>
     </div>
 </div>
+{% endblock %}
 
+{% block extra_js %}
 <script>
-// Auto-calculate BMI when height or weight changes
 document.addEventListener('DOMContentLoaded', function() {
+    // BMI Calculation
     const heightInput = document.getElementById('id_height');
     const weightInput = document.getElementById('id_weight');
     const bmiInput = document.getElementById('id_bmi');
@@ -238,7 +421,192 @@ document.addEventListener('DOMContentLoaded', function() {
         heightInput.addEventListener('input', calculateBMI);
         weightInput.addEventListener('input', calculateBMI);
     }
+
+    // Voice Input Functionality
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        document.querySelectorAll('.voice-input-btn').forEach(btn => {
+            btn.disabled = true;
+            btn.title = "Voice input not supported in your browser";
+        });
+        document.getElementById('voiceControlBtn').disabled = true;
+        return;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const voiceStatus = document.getElementById('voiceStatus');
+    
+    // Field-specific voice input
+    document.querySelectorAll('.voice-input-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const fieldId = this.getAttribute('data-for');
+            const field = document.getElementById(fieldId);
+            const isBoolField = this.hasAttribute('data-bool');
+            const label = document.querySelector(`label[for="${fieldId}"]`).textContent;
+            
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            
+            recognition.onstart = function() {
+                btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i>';
+                voiceStatus.textContent = `Listening for ${label}...`;
+            };
+            
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript.toLowerCase();
+                
+                if (isBoolField) {
+                    // For checkbox fields
+                    const isChecked = !transcript.includes('no ') && !transcript.includes('not ');
+                    field.checked = isChecked;
+                    voiceStatus.textContent = `Set ${label} to ${isChecked ? 'Yes' : 'No'}`;
+                } else if (field.tagName === 'SELECT') {
+                    // For select fields
+                    const options = Array.from(field.options).map(opt => opt.text.toLowerCase());
+                    const matchingOption = options.find(opt => transcript.includes(opt));
+                    if (matchingOption) {
+                        const index = options.indexOf(matchingOption);
+                        field.selectedIndex = index;
+                        voiceStatus.textContent = `Set ${label} to ${field.options[index].text}`;
+                    }
+                } else {
+                    // For text/number inputs
+                    const numbers = transcript.match(/\d+/g);
+                    if (numbers && numbers.length > 0) {
+                        field.value = numbers[0];
+                        voiceStatus.textContent = `Set ${label} to ${numbers[0]}`;
+                    } else {
+                        field.value = transcript;
+                        voiceStatus.textContent = `Set ${label} to "${transcript}"`;
+                    }
+                }
+            };
+            
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error', event.error);
+                voiceStatus.textContent = `Error: ${event.error}`;
+            };
+            
+            recognition.onend = function() {
+                btn.innerHTML = '<i class="fas fa-microphone"></i>';
+                setTimeout(() => voiceStatus.textContent = '', 3000);
+            };
+            
+            recognition.start();
+        });
+    });
+
+    // Global voice control
+    const voiceControlBtn = document.getElementById('voiceControlBtn');
+    const voiceSubmitBtn = document.getElementById('voiceSubmitBtn');
+    const form = document.getElementById('patientForm');
+    
+    voiceControlBtn.addEventListener('click', function() {
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'en-US';
+        
+        recognition.onstart = function() {
+            voiceControlBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Listening...';
+            voiceStatus.textContent = "Listening for commands... Say 'help' for options";
+        };
+        
+        recognition.onresult = function(event) {
+            const transcript = event.results[0][0].transcript.toLowerCase();
+            processVoiceCommand(transcript);
+        };
+        
+        recognition.onerror = function(event) {
+            voiceStatus.textContent = `Error: ${event.error}`;
+            voiceControlBtn.innerHTML = '<i class="fas fa-microphone"></i> Voice Input';
+        };
+        
+        recognition.onend = function() {
+            voiceControlBtn.innerHTML = '<i class="fas fa-microphone"></i> Voice Input';
+        };
+        
+        recognition.start();
+    });
+
+    // Voice submit button
+    voiceSubmitBtn.addEventListener('click', function() {
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'en-US';
+        
+        recognition.onstart = function() {
+            voiceSubmitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Listening...';
+            voiceStatus.textContent = "Say 'Submit' to confirm form submission";
+        };
+        
+        recognition.onresult = function(event) {
+            const transcript = event.results[0][0].transcript.toLowerCase();
+            if (transcript.includes('submit')) {
+                form.submit();
+            }
+        };
+        
+        recognition.onerror = function(event) {
+            voiceStatus.textContent = `Error: ${event.error}`;
+            voiceSubmitBtn.innerHTML = '<i class="fas fa-microphone"></i> Voice Submit';
+        };
+        
+        recognition.onend = function() {
+            voiceSubmitBtn.innerHTML = '<i class="fas fa-microphone"></i> Voice Submit';
+        };
+        
+        recognition.start();
+    });
+
+    function processVoiceCommand(transcript) {
+        if (transcript.includes('help')) {
+            voiceStatus.textContent = "Commands: 'Submit form', 'Reset form', 'Fill [field name] [value]'";
+            return;
+        }
+        
+        if (transcript.includes('submit')) {
+            form.submit();
+            return;
+        }
+        
+        if (transcript.includes('reset')) {
+            form.reset();
+            voiceStatus.textContent = "Form has been reset";
+            return;
+        }
+        
+        // Try to match field names
+        const fields = Array.from(form.elements).filter(el => el.id && el.id.startsWith('id_'));
+        for (const field of fields) {
+            const label = document.querySelector(`label[for="${field.id}"]`);
+            if (label && transcript.includes(label.textContent.toLowerCase())) {
+                const value = transcript.replace(label.textContent.toLowerCase(), '').trim();
+                
+                if (field.type === 'checkbox') {
+                    field.checked = !value.includes('no ');
+                    voiceStatus.textContent = `Set ${label.textContent} to ${field.checked ? 'Yes' : 'No'}`;
+                } else if (field.tagName === 'SELECT') {
+                    const options = Array.from(field.options).map(opt => opt.text.toLowerCase());
+                    const matchingOption = options.find(opt => value.includes(opt));
+                    if (matchingOption) {
+                        const index = options.indexOf(matchingOption);
+                        field.selectedIndex = index;
+                        voiceStatus.textContent = `Set ${label.textContent} to ${field.options[index].text}`;
+                    }
+                } else {
+                    const numbers = value.match(/\d+/g);
+                    if (numbers && numbers.length > 0) {
+                        field.value = numbers[0];
+                        voiceStatus.textContent = `Set ${label.textContent} to ${numbers[0]}`;
+                    } else {
+                        field.value = value;
+                        voiceStatus.textContent = `Set ${label.textContent} to "${value}"`;
+                    }
+                }
+                field.focus();
+                return;
+            }
+        }
+        
+        voiceStatus.textContent = "Command not recognized. Say 'help' for options";
+    }
 });
 </script>
-
 {% endblock %}

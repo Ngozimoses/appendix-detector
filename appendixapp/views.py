@@ -9,9 +9,35 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 import uuid
-# Load model and preprocessor once when server starts
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+import json
+
 model = None
-preprocessor = None
+preprocessor = None 
+@csrf_exempt
+def text_to_speech(request):
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            text = data.get('text', '')
+            
+            # In a real implementation, you might use a TTS service here
+            # For now, we'll just return the text to be spoken by the browser's SpeechSynthesis API
+            
+            return JsonResponse({
+                'status': 'success',
+                'text': text
+            })
+        except Exception as e:
+            return JsonResponse({
+                'status': 'error',
+                'message': str(e)
+            }, status=400)
+    return JsonResponse({
+        'status': 'error',
+        'message': 'Invalid request method'
+    }, status=405)
 def about(request):
     return render(request,  'about.html') 
 def load_model():
@@ -34,10 +60,10 @@ def load_model():
 def index(request):
     load_model()
     if request.method == 'POST':
-        print("Form submitted!")  # Debugging
+        print("Form submitted!")  
         form = PatientForm(request.POST, request.FILES)
-        print("Form is valid?", form.is_valid())  # Debugging
-        print("Files received:", request.FILES)  # Debugging
+        print("Form is valid?", form.is_valid())  
+        print("Files received:", request.FILES)  
         
         if form.is_valid():
             print("Processing valid form...")
