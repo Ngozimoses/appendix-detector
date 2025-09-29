@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-$g9)ag7s&nauk*(9n35ssb(z)0(u3q9cl^ac@$odtz-*soy6g%
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['greatvalleyepoxy.com', 'www.greatvalleyepoxy.com', '145.14.153.123']
+ALLOWED_HOSTS = ['yourusername.pythonanywhere.com', 'greatvalleyepoxy.com']
 
 FORCE_SCRIPT_NAME = '/appendix'
 USE_X_FORWARDED_HOST = True
